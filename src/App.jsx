@@ -9,7 +9,7 @@ import Home from "./pages/home/home"
 import Preperation from "./pages/prep/preperation"
 import UserProvider, { UserContext } from "./context/userContext"
 
-// Loading component for when user context is initializing
+
 const AppRoutes = () => {
   const { loading } = useContext(UserContext);
 

@@ -22,35 +22,32 @@ const CodeBlock = ({ children, className, ...props }) => {
   };
 
   if (!match) {
-   
     return (
-      <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded text-sm font-mono">
+      <code className="bg-gray-100 text-red-600 px-1.5 py-0.5 rounded text-sm max-[480px]:text-xs font-mono">
         {children}
       </code>
     );
   }
 
-  
   return (
     <div className="relative group my-4 rounded-lg border border-gray-200 bg-gray-50 overflow-hidden">
 
       <div className="flex items-center justify-between px-4 py-2 bg-gray-100 border-b border-gray-200">
-        <div className="flex items-center gap-2 text-sm text-gray-600">
-          <Code size={16} />
+        <div className="flex items-center gap-2 text-sm max-[480px]:text-xs text-gray-600">
+          <Code size={16} className="max-[480px]:w-3 max-[480px]:h-3" />
           <span className="font-medium">{language || 'code'}</span>
         </div>
         <button
           onClick={copyToClipboard}
-          className="flex items-center gap-1.5 px-2 py-1 text-xs bg-white border border-gray-200 rounded hover:bg-gray-50 transition-colors"
+          className="flex items-center gap-1.5 px-2 py-1 text-xs max-[480px]:text-[10px] bg-white border border-gray-200 rounded hover:bg-gray-50 transition-colors"
         >
-          {copied ? <Check size={12} /> : <Copy size={12} />}
+          {copied ? <Check size={12} className="max-[480px]:w-2.5 max-[480px]:h-2.5"/> : <Copy size={12} className="max-[480px]:w-2.5 max-[480px]:h-2.5"/>}
           {copied ? 'Copied!' : 'Copy'}
         </button>
       </div>
       
-   
       <div className="p-4 overflow-x-auto">
-        <pre className="text-sm leading-relaxed">
+        <pre className="text-sm max-[480px]:text-xs leading-relaxed">
           <code ref={codeRef} className={className} {...props}>
             {children}
           </code>
@@ -64,56 +61,56 @@ const CodeBlock = ({ children, className, ...props }) => {
 const components = {
   // Headings
   h1: ({ children }) => (
-    <h1 className="text-3xl font-bold text-gray-900 mt-8 mb-4 pb-2 border-b border-gray-200 first:mt-0">
+    <h1 className="text-3xl max-[480px]:text-2xl font-bold text-gray-900 mt-8 mb-4 pb-2 border-b border-gray-200 first:mt-0">
       {children}
     </h1>
   ),
   h2: ({ children }) => (
-    <h2 className="text-2xl font-semibold text-gray-900 mt-6 mb-3 pb-2 border-b border-gray-100">
+    <h2 className="text-2xl max-[480px]:text-xl font-semibold text-gray-900 mt-6 mb-3 pb-2 border-b border-gray-100">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="text-xl font-semibold text-gray-900 mt-5 mb-3">
+    <h3 className="text-xl max-[480px]:text-lg font-semibold text-gray-900 mt-5 mb-3">
       {children}
     </h3>
   ),
   h4: ({ children }) => (
-    <h4 className="text-lg font-semibold text-gray-900 mt-4 mb-2">
+    <h4 className="text-lg max-[480px]:text-base font-semibold text-gray-900 mt-4 mb-2">
       {children}
     </h4>
   ),
   h5: ({ children }) => (
-    <h5 className="text-base font-semibold text-gray-900 mt-3 mb-2">
+    <h5 className="text-base max-[480px]:text-sm font-semibold text-gray-900 mt-3 mb-2">
       {children}
     </h5>
   ),
   h6: ({ children }) => (
-    <h6 className="text-sm font-semibold text-gray-700 mt-3 mb-2 uppercase tracking-wide">
+    <h6 className="text-sm max-[480px]:text-xs font-semibold text-gray-700 mt-3 mb-2 uppercase tracking-wide">
       {children}
     </h6>
   ),
 
   // Paragraphs
   p: ({ children }) => (
-    <p className="text-gray-700 leading-relaxed mb-4">
+    <p className="text-gray-700 leading-relaxed mb-4 text-base max-[480px]:text-sm">
       {children}
     </p>
   ),
 
   // Lists
   ul: ({ children }) => (
-    <ul className="space-y-1 mb-4 pl-6 list-disc marker:text-gray-400">
+    <ul className="space-y-1 mb-4 pl-6 list-disc marker:text-gray-400 text-base max-[480px]:text-sm">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="space-y-1 mb-4 pl-6 list-decimal marker:text-gray-400">
+    <ol className="space-y-1 mb-4 pl-6 list-decimal marker:text-gray-400 text-base max-[480px]:text-sm">
       {children}
     </ol>
   ),
   li: ({ children }) => (
-    <li className="text-gray-700 leading-relaxed">
+    <li className="text-gray-700 leading-relaxed text-base max-[480px]:text-sm">
       {children}
     </li>
   ),
@@ -124,7 +121,7 @@ const components = {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-blue-600 hover:text-blue-800 underline decoration-blue-200 hover:decoration-blue-400 underline-offset-2 transition-colors"
+      className="text-blue-600 hover:text-blue-800 underline decoration-blue-200 hover:decoration-blue-400 underline-offset-2 transition-colors text-base max-[480px]:text-sm"
     >
       {children}
     </a>
@@ -132,7 +129,7 @@ const components = {
 
   // Blockquotes
   blockquote: ({ children }) => (
-    <blockquote className="border-l-4 border-blue-200 pl-4 py-2 my-4 bg-blue-50 text-gray-700 italic">
+    <blockquote className="border-l-4 border-blue-200 pl-4 py-2 my-4 bg-blue-50 text-gray-700 italic text-base max-[480px]:text-sm">
       {children}
     </blockquote>
   ),
@@ -154,7 +151,7 @@ const components = {
   // Tables
   table: ({ children }) => (
     <div className="overflow-x-auto my-4">
-      <table className="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg">
+      <table className="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg text-sm max-[480px]:text-xs">
         {children}
       </table>
     </div>
@@ -175,12 +172,12 @@ const components = {
     </tr>
   ),
   th: ({ children }) => (
-    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+    <th className="px-4 py-3 text-left text-xs max-[480px]:text-[10px] font-semibold text-gray-700 uppercase tracking-wider">
       {children}
     </th>
   ),
   td: ({ children }) => (
-    <td className="px-4 py-3 text-sm text-gray-700">
+    <td className="px-4 py-3 text-sm max-[480px]:text-xs text-gray-700">
       {children}
     </td>
   ),
@@ -233,5 +230,4 @@ const AIResponsePreview = ({ content }) => {
   );
 };
 
-export default AIResponsePreview
-
+export default AIResponsePreview;
