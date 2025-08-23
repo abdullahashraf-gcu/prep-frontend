@@ -83,7 +83,7 @@ const CreateSessionForm = () => {
             value={formData.role}
             onChange={(e) => handleChange("role", e.target.value)}
             label="Role"
-            placeholder="Enter your role (e.g: Fullstack Developer,Data Analyst"
+            placeholder="Enter your role (e.g:Developer,Student)"
             type="text"
           />
 
